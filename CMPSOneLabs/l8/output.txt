@@ -1,0 +1,17 @@
+Andrew Huff
+CMPS 1044 - Dr. Morgan/Colmenares
+10/22/26
+This program creates a table of the sums of the row and column numbers, and writes the table to an output file. It also calculates the total sum of all the values in the table and writes that to the output file as well.
+
+  2  3  4  5  6  7  8  9 10 11
+  3  4  5  6  7  8  9 10 11 12
+  4  5  6  7  8  9 10 11 12 13
+  5  6  7  8  9 10 11 12 13 14
+  6  7  8  9 10 11 12 13 14 15
+  7  8  9 10 11 12 13 14 15 16
+  8  9 10 11 12 13 14 15 16 17
+  9 10 11 12 13 14 15 16 17 18
+ 10 11 12 13 14 15 16 17 18 19
+ 11 12 13 14 15 16 17 18 19 20
+
+Total Sum: 1100
