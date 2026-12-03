@@ -20,12 +20,11 @@ int main()
 {
 	// Declare variables
 	ifstream infile("ticLab12.txt");
-	ofstream outfile("output.txt");
+	ofstream outfile("results.txt");
 	int games;
 	const int ROW = 3;
 	const int COL = 3;
 	char board[ROW][COL];
-	char tokens[2] = { 'X', 'O' };
 	bool winnerFound;
 	char winner;
 
@@ -66,55 +65,88 @@ int main()
 		}
 		outfile << endl;
 
-		// Reset winner info for this game
+		// Start each game with no winner
 		winnerFound = false;
 		winner = ' ';
 
-		// Check each token (X, then O)
-		for (int t = 0; t < 2; t++)
+		// ----- CHECK FOR X -----
+
+		// Check every row for X
+		for (int r = 0; r < ROW; r++)
 		{
-			char tok = tokens[t];
-
-			// Check every row
-			for (int r = 0; r < ROW; r++)
-			{
-				if (board[r][0] == tok && board[r][1] == tok && board[r][2] == tok)
-				{
-					winnerFound = true;
-					winner = tok;
-				}
-			}
-
-			// Check every column
-			for (int c = 0; c < COL; c++)
-			{
-				if (board[0][c] == tok && board[1][c] == tok && board[2][c] == tok)
-				{
-					winnerFound = true;
-					winner = tok;
-				}
-			}
-
-			// Check major diagonal
-			if (board[0][0] == tok && board[1][1] == tok && board[2][2] == tok)
+			if (board[r][0] == 'X' && board[r][1] == 'X' && board[r][2] == 'X')
 			{
 				winnerFound = true;
-				winner = tok;
-			}
-
-			// Check minor diagonal
-			if (board[0][2] == tok && board[1][1] == tok && board[2][0] == tok)
-			{
-				winnerFound = true;
-				winner = tok;
+				winner = 'X';
 			}
 		}
-		// Print the result
+
+		// Check every column for X
+		for (int c = 0; c < COL; c++)
+		{
+			if (board[0][c] == 'X' && board[1][c] == 'X' && board[2][c] == 'X')
+			{
+				winnerFound = true;
+				winner = 'X';
+			}
+		}
+
+		// Check major diagonal for X (top left to bottom right)
+		if (board[0][0] == 'X' && board[1][1] == 'X' && board[2][2] == 'X')
+		{
+			winnerFound = true;
+			winner = 'X';
+		}
+
+		// Check minor diagonal for X (top right to bottom left)
+		if (board[0][2] == 'X' && board[1][1] == 'X' && board[2][0] == 'X')
+		{
+			winnerFound = true;
+			winner = 'X';
+		}
+
+		// ----- CHECK FOR O -----
+
+		// Check every row for O
+		for (int r = 0; r < ROW; r++)
+		{
+			if (board[r][0] == 'O' && board[r][1] == 'O' && board[r][2] == 'O')
+			{
+				winnerFound = true;
+				winner = 'O';
+			}
+		}
+
+		// Check every column for O
+		for (int c = 0; c < COL; c++)
+		{
+			if (board[0][c] == 'O' && board[1][c] == 'O' && board[2][c] == 'O')
+			{
+				winnerFound = true;
+				winner = 'O';
+			}
+		}
+
+		// Check major diagonal for O (top left to bottom right)
+		if (board[0][0] == 'O' && board[1][1] == 'O' && board[2][2] == 'O')
+		{
+			winnerFound = true;
+			winner = 'O';
+		}
+
+		// Check minor diagonal for O (top right to bottom left)
+		if (board[0][2] == 'O' && board[1][1] == 'O' && board[2][0] == 'O')
+		{
+			winnerFound = true;
+			winner = 'O';
+		}
+
+		// ----- PRINT THE RESULT -----
 		if (winnerFound)
 		{
 			outfile << "Game won by " << winner << ".\n";
 		}
-		if (!winnerFound)
+		else
 		{
 			outfile << "Cat won the game.\n";
 		}
