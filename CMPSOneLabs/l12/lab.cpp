@@ -20,7 +20,7 @@ int main()
 {
 	// Declare variables
 	ifstream infile("ticLab12.txt");
-	ofstream outfile("results.txt");
+	ofstream outfile("output.txt");
 	int games;
 	const int ROW = 3;
 	const int COL = 3;
