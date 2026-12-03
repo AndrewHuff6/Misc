@@ -1,3 +1,17 @@
+/*
+
+Cooper Wolf
+CMPS 1044 - Dr. Morgan or Colmenares
+Lab 11 - 2D Arrays
+11/20/26
+
+This program reads in TicTacToe games,
+stores them into a 2D array,
+then prints out each game
+
+*/
+
+
 #include <iostream>
 #include <fstream>
 
@@ -5,46 +19,53 @@ using namespace std;
 
 int main()
 {
-    // Step 3: Create the file reader and open the input file
-    ifstream infile;
-    infile.open("ticLab12.txt");
+	// Print program header
+	cout << "Cooper Wolf\n";
+	cout << "CMPS 1044 - Dr. Morgan or Colmenares\n";
+	cout << "Lab 11 - 2D Arrays\n";
+	cout << "Cooper Wolf\n";
+	cout << "This program reads in TicTacToe games, stores them into a 2D array, then prints out each game\n\n";
 
-    // Step 4: Read in the number of gameboards
-    int numBoards;
-    infile >> numBoards;
+	// Declare variables
+	ifstream infile("ticLab121.txt");
+	int games;
+	const int ROW = 3;
+	const int COL = 3;
+	char board[ROW][COL];
 
-    // Step 5: 2D array to hold one tic-tac-toe board
-    // a. Data type: char (each cell is an 'X' or 'O')
-    // b. Rows needed: 3
-    // c. Columns needed: 3
-    char board[3][3];
+	// Read in # of games
+	infile >> games;
 
-    // Step 6: Loop once for each gameboard
-    for (int i = 0; i < numBoards; i++)
-    {
-        // Steps 7-10: Read in the board
-        // Rows are indices 0, 1, 2
-        for (int row = 0; row < 3; row++)
-        {
-            // Columns are indices 0, 1, 2
-            for (int col = 0; col < 3; col++)
-            {
-                infile >> board[row][col];
-            }
-        }
+	// Loop through every game
+	for (int i = 0; i < games; i++)
+	{
 
-        // Steps 11-15: Print the board to the console
-        for (int row = 0; row < 3; row++)
-        {
-            for (int col = 0; col < 3; col++)
-            {
-                cout << board[row][col];
-            }
-            cout << endl;   // Step 14: new line after each row finishes
-        }
-        cout << endl;       // Step 15: blank line between boards
-    }
+		// Print game number
+		cout << "GAME " << i + 1 << "\n\n";
 
-    infile.close();
-    return 0;
+		// Loop through each row of each game
+		for (int r = 0; r < ROW; r++)
+		{
+
+			// Loop through each col of each game
+			for (int c = 0; c < COL; c++)
+			{
+				infile >> board[r][c];
+			}
+		}
+
+
+		// Loop through each row of each game
+		for (int r = 0; r < ROW; r++)
+		{
+
+			// Loop through each col of each game
+			for (int c = 0; c < COL; c++)
+			{
+				cout << board[r][c] << " ";
+			}
+			cout << endl;
+		}
+		cout << "\n\n";
+	}
 }
