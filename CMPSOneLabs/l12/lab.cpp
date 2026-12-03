@@ -2,15 +2,14 @@
 
 Andrew Huff
 CMPS 1044 - Dr. Morgan or Colmenares
-Lab 11 - 2D Arrays
+Lab 12 - 2D Arrays
 11/20/26
 
 This program reads in TicTacToe games,
 stores them into a 2D array,
-then prints out each game
+prints out each game, and determines the winner
 
 */
-
 
 #include <iostream>
 #include <fstream>
@@ -19,19 +18,24 @@ using namespace std;
 
 int main()
 {
-	// Print program header
-	cout << "Cooper Wolf\n";
-	cout << "CMPS 1044 - Dr. Morgan or Colmenares\n";
-	cout << "Lab 11 - 2D Arrays\n";
-	cout << "Cooper Wolf\n";
-	cout << "This program reads in TicTacToe games, stores them into a 2D array, then prints out each game\n\n";
-
 	// Declare variables
-	ifstream infile("ticLab121.txt");
+	ifstream infile("ticLab12.txt");
+	ofstream outfile("results.txt");
 	int games;
 	const int ROW = 3;
 	const int COL = 3;
 	char board[ROW][COL];
+	char tokens[2] = { 'X', 'O' };
+	bool winnerFound;
+	char winner;
+
+	// Print program header to the output file
+	outfile << "Andrew Huff\n";
+	outfile << "CMPS 1044 - Dr. Morgan or Colmenares\n";
+	outfile << "Lab 12 - 2D Arrays\n";
+	outfile << "11/20/26\n";
+	outfile << "This program reads in TicTacToe games, stores them into a 2D array,\n";
+	outfile << "prints out each game, and determines the winner\n\n";
 
 	// Read in # of games
 	infile >> games;
@@ -39,33 +43,85 @@ int main()
 	// Loop through every game
 	for (int i = 0; i < games; i++)
 	{
-
 		// Print game number
-		cout << "GAME " << i + 1 << "\n\n";
+		outfile << "GAME " << i + 1 << "\n\n";
 
-		// Loop through each row of each game
+		// Read in the board
 		for (int r = 0; r < ROW; r++)
 		{
-
-			// Loop through each col of each game
 			for (int c = 0; c < COL; c++)
 			{
 				infile >> board[r][c];
 			}
 		}
 
-
-		// Loop through each row of each game
+		// Print the board
 		for (int r = 0; r < ROW; r++)
 		{
-
-			// Loop through each col of each game
 			for (int c = 0; c < COL; c++)
 			{
-				cout << board[r][c] << " ";
+				outfile << board[r][c] << " ";
 			}
-			cout << endl;
+			outfile << endl;
 		}
-		cout << "\n\n";
+		outfile << endl;
+
+		// Reset winner info for this game
+		winnerFound = false;
+		winner = ' ';
+
+		// Check each token (X, then O)
+		for (int t = 0; t < 2; t++)
+		{
+			char tok = tokens[t];
+
+			// Check every row
+			for (int r = 0; r < ROW; r++)
+			{
+				if (board[r][0] == tok && board[r][1] == tok && board[r][2] == tok)
+				{
+					winnerFound = true;
+					winner = tok;
+				}
+			}
+
+			// Check every column
+			for (int c = 0; c < COL; c++)
+			{
+				if (board[0][c] == tok && board[1][c] == tok && board[2][c] == tok)
+				{
+					winnerFound = true;
+					winner = tok;
+				}
+			}
+
+			// Check major diagonal
+			if (board[0][0] == tok && board[1][1] == tok && board[2][2] == tok)
+			{
+				winnerFound = true;
+				winner = tok;
+			}
+
+			// Check minor diagonal
+			if (board[0][2] == tok && board[1][1] == tok && board[2][0] == tok)
+			{
+				winnerFound = true;
+				winner = tok;
+			}
+		}
+		// Print the result
+		if (winnerFound)
+		{
+			outfile << "Game won by " << winner << ".\n";
+		}
+		if (!winnerFound)
+		{
+			outfile << "Cat won the game.\n";
+		}
+		outfile << "\n\n";
 	}
+	// Close files
+	infile.close();
+	outfile.close();
+	return 0;
 }
